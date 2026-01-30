@@ -1,0 +1,27 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: transaction-service
+  data:
+    mongodb:
+      uri: mongodb://admin:password123@localhost:27020/transaction_db?authSource=admin
+
+application:
+  services:
+    customer-url: http://localhost:8080/api/v1/customers
+    account-url: http://localhost:8081/api/v1/accounts
+    credit-url: http://localhost:8082/api/v1/credits
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.ReactiveMongoTemplate: DEBUG
+    bootcamp.micro.transaction_service: DEBUG
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method # Ordena los endpoints por método (GET, POST, etc.)
+  api-docs:
+    path: /v3/api-docs
